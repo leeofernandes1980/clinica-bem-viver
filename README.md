@@ -2,7 +2,19 @@
 
 Modelo de site com CRM e área do cliente para clínicas e consultórios. A **clínica é fictícia** e todos os dados são de demonstração: o projeto serve para mostrar o que um negócio sem site, ou sem um sistema de agendamento adequado, pode ter.
 
-**Demonstração:** [clinica-bem-viver.vercel.app](https://clinica-bem-viver.vercel.app). As áreas restritas são apresentadas mediante acesso de demonstração.
+**Demonstração:** [clinica-bem-viver.vercel.app](https://clinica-bem-viver.vercel.app). O site público é aberto; o acesso de demonstração ao CRM e à área do cliente é fornecido **sob solicitação**.
+
+## Galeria
+
+![Site público no desktop e no celular](docs/portfolio/capa.png)
+
+![CRM com lista de clientes e agendamento de consultas](docs/portfolio/crm.png)
+
+![Área do cliente com próximas consultas e exames](docs/portfolio/area-do-cliente.png)
+
+![Permissões no banco de dados com Row Level Security](docs/portfolio/seguranca.png)
+
+Todas as telas usam dados fictícios.
 
 ## O que o sistema faz
 
@@ -20,7 +32,7 @@ Modelo de site com CRM e área do cliente para clínicas e consultórios. A **cl
 - Envio de exames em PDF, com publicação controlada pela equipe
 
 **Área do cliente (`/minha-area`)**
-- Acesso por link enviado ao e-mail, sem senha
+- Acesso por link enviado ao e-mail, sem senha (contas com senha cadastrada, como a paciente da demonstração, também podem entrar pelo formulário de senha)
 - Próximas consultas, consultas anteriores e resultados de exames
 - Busca por data, especialidade, profissional ou exame
 
@@ -63,6 +75,20 @@ npm run demo:seed
 
 A rotina `.github/workflows/demo-diaria.yml` repete esse comando todo dia, para manter as datas atuais e o banco ativo. Ela usa os segredos do repositório e só recria os clientes fictícios listados no script.
 
+6. Para refazer os prints e as imagens da galeria (o Playwright não é dependência do projeto; `--no-save` não altera o `package.json`):
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+node --env-file=.env.local scripts/portfolio/capturar-prints.mjs
+node scripts/portfolio/montar-imagens.mjs
+```
+
+A captura troca os e-mails de demonstração por endereços fictícios antes de cada print e é interrompida se algum dado real continuar na tela.
+
+## Qualidade
+
+`npm run lint` e `npm run build` passam sem avisos. O projeto ainda não tem testes automatizados.
+
 ## Antes de usar com uma clínica real
 
 Este projeto é uma demonstração. Para receber dados reais de pacientes, ainda é preciso:
@@ -73,4 +99,9 @@ Este projeto é uma demonstração. Para receber dados reais de pacientes, ainda
 - Usar um serviço de e-mail próprio, porque o envio padrão do Supabase tem limite baixo e só atende contas autorizadas
 - Contratar planos adequados: o uso comercial exige sair do plano gratuito da Vercel, e o Supabase gratuito não tem backup automático
 - Desativar a rotina diária de dados de demonstração
-- Remover o `noindex` de `app/layout.tsx` e o aviso de clínica fictícia do rodapé
+- Remover o `noindex` de `app/layout.tsx`, o aviso de clínica fictícia do rodapé e o aviso de demonstração do formulário
+- Trocar o número fictício de WhatsApp em `lib/constants.ts` pelo número da clínica
+
+## Licença
+
+[MIT](LICENSE) © 2026 Izael Alencar Fernandes (Leeo)
