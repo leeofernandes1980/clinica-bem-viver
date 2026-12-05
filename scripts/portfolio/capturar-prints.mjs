@@ -27,8 +27,8 @@ const TROCAS = [
   [DEMO_PACIENTE_EMAIL, "ana.ficticia@example.com"],
   ...(zap
     ? [
-        [zap.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"), "(92) 99999-0000"],
-        [zap, "5592999990000"],
+        [zap.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"), "(92) 90000-0000"],
+        [zap, "5592900000000"],
       ]
     : []),
 ].filter(([real]) => real);

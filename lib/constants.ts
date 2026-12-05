@@ -8,9 +8,9 @@ export const SEO = {
     "Atendimento integral em Manaus-AM: clínica geral, nutrição, psicologia e fisioterapia na Av. Djalma Batista. Agende sua consulta pelo WhatsApp.",
 } as const;
 
-// O número real fica só no .env.local. Sem a variável, o site usa o número fictício.
-const WHATSAPP_NUMERO =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || "5592999990000";
+// Número fictício da demonstração: (92) 90000-0000. Ao adaptar para uma clínica real,
+// troque pelo número dela (somente dígitos, com 55 e DDD).
+const WHATSAPP_NUMERO = "5592900000000";
 
 export const CLINICA = {
   nome: "Clínica Bem Viver",
@@ -161,6 +161,7 @@ export const FORMULARIO_SECAO = {
   subtitulo:
     "Preencha o formulário e nossa equipe retorna o contato para confirmar o melhor horário.",
   privacidade: "Seus dados serão usados apenas para retornarmos o contato.",
+  avisoDemonstracao: "Demonstração: não envie dados pessoais ou de saúde.",
 } as const;
 
 export const STATUS_CLIENTE = {
