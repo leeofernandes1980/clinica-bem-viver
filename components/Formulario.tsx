@@ -93,6 +93,10 @@ export default function Formulario() {
             className="hidden"
           />
 
+          <p className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+            {FORMULARIO_SECAO.avisoDemonstracao}
+          </p>
+
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="nome" className={rotulo}>
