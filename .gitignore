@@ -38,3 +38,6 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# Proposta comercial em PDF: não versionar
+/Site, CRM e área do cliente para o seu consultório.pdf
