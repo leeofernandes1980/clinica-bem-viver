@@ -324,3 +324,41 @@ export async function excluirExame(
   atualizarTelas(clienteId);
   return true;
 }
+
+export async function vincularContato(
+  contatoId: string,
+  clienteId: string | null,
+): Promise<{ erro?: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("vincular_contato", {
+    p_contato: contatoId,
+    p_cliente: clienteId,
+  });
+
+  if (error) {
+    return {
+      erro:
+        error.code === "23505"
+          ? "Já existe um cliente com este e-mail. Vincule o contato a ele."
+          : "Não foi possível vincular o contato. Atualize a página e tente novamente.",
+    };
+  }
+
+  atualizarTelas(data);
+  return {};
+}
+
+export async function descartarContato(contatoId: string): Promise<{ erro?: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("contatos_recebidos")
+    .update({ status: "descartado", atendido_em: new Date().toISOString() })
+    .eq("id", contatoId)
+    .eq("status", "pendente")
+    .select("id");
+
+  if (error || !data?.length) return { erro: "Não foi possível descartar o contato." };
+
+  revalidatePath("/crm");
+  return {};
+}

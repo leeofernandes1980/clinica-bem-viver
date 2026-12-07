@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AreaTopo from "@/components/AreaTopo";
+import ContatosRecebidos from "@/components/crm/ContatosRecebidos";
 import StatusSelect from "@/components/crm/StatusSelect";
 import { STATUS_CLIENTE } from "@/lib/constants";
 import { exigirAdmin } from "@/lib/supabase/server";
@@ -87,6 +88,8 @@ export default async function CrmPage({
             Novo cliente
           </Link>
         </div>
+
+        <ContatosRecebidos supabase={supabase} />
 
         <form method="get" action="/crm" className="mt-6 flex flex-col gap-3 sm:flex-row">
           {status && <input type="hidden" name="status" value={status} />}

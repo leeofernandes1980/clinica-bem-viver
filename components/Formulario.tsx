@@ -123,6 +123,7 @@ export default function Formulario() {
                 type="email"
                 required
                 autoComplete="email"
+                maxLength={254}
                 className={campo}
               />
             </div>
