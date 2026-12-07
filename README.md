@@ -21,9 +21,10 @@ Todas as telas usam dados fictícios.
 **Site público**
 - Página responsiva com especialidades, passo a passo, equipe e depoimentos ilustrativos
 - Botões de WhatsApp e formulário de contato
-- Cada contato enviado entra automaticamente no CRM e gera um aviso por e-mail
+- Cada contato enviado vai para a fila de contatos recebidos do CRM e gera um aviso por e-mail
 
 **CRM da equipe (`/crm`)**
+- Fila de contatos recebidos pelo site: a equipe cria o cliente, vincula a um existente ou descarta
 - Lista de clientes com busca e filtros por status
 - Cadastro manual e edição de dados
 - Mensagens prontas e editáveis para WhatsApp e e-mail
@@ -43,7 +44,7 @@ As permissões ficam no banco de dados, por meio de Row Level Security, e valem 
 - O cliente só lê as próprias consultas e os próprios exames publicados
 - Só um e-mail confirmado dá acesso aos dados
 - Os PDFs ficam em área privada e abrem por links que expiram em 60 segundos
-- O formulário público cria contatos novos, mas nunca altera um cliente existente
+- O formulário público nunca cria nem altera clientes ou históricos: só grava na fila de contatos recebidos, com tamanho máximo por campo e limite de 3 envios por e-mail e 60 no total a cada hora
 
 ## Tecnologias
 
@@ -85,9 +86,27 @@ node scripts/portfolio/montar-imagens.mjs
 
 A captura troca os e-mails de demonstração por endereços fictícios antes de cada print e é interrompida se algum dado real continuar na tela.
 
+## Configuração de produção
+
+O arquivo `supabase/config.toml` vale para o ambiente local. **Produção é configurada no painel do Supabase**, e o arquivo não é aplicado sozinho. Confira em Authentication:
+
+- "Confirm email" ligado (é o e-mail confirmado que dá acesso aos dados do cliente)
+- Senha com no mínimo 12 caracteres, com letras e números
+
+Não rode `supabase config push` sem revisar: o arquivo tem valores locais, como o endereço do site em `127.0.0.1`.
+
 ## Qualidade
 
-`npm run lint` e `npm run build` passam sem avisos. O projeto ainda não tem testes automatizados.
+`npm run lint`, `npm test` e `npm run build` rodam no GitHub Actions a cada pull request. Os testes aplicam as migrações num Postgres em memória e conferem as regras do formulário público; o restante do sistema ainda não tem testes automatizados.
+
+## Proteção contra segredos no Git
+
+O [gitleaks](https://github.com/gitleaks/gitleaks) roda antes de cada commit e no GitHub Actions, com as regras de `.gitleaks.toml`. Ative o hook uma vez em cada clone:
+
+```bash
+winget install --id Gitleaks.Gitleaks
+git config core.hooksPath .githooks
+```
 
 ## Antes de usar com uma clínica real
 
@@ -95,7 +114,7 @@ Este projeto é uma demonstração. Para receber dados reais de pacientes, ainda
 
 - Tratar a LGPD com orientação jurídica: exames são dados sensíveis e exigem base legal, registro de acessos e prazo de guarda
 - Conferir as regras do conselho profissional sobre publicidade e depoimentos
-- Limitar a quantidade de envios do formulário público, contra spam
+- Avaliar um CAPTCHA no formulário público: o limite de envios contém o volume, mas não distingue pessoas de robôs
 - Usar um serviço de e-mail próprio, porque o envio padrão do Supabase tem limite baixo e só atende contas autorizadas
 - Contratar planos adequados: o uso comercial exige sair do plano gratuito da Vercel, e o Supabase gratuito não tem backup automático
 - Desativar a rotina diária de dados de demonstração
