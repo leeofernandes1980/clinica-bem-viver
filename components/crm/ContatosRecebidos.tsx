@@ -31,10 +31,16 @@ export default async function ContatosRecebidos({
 
   if (!contatos.length) return null;
 
-  const { data: clientes } = await supabase
-    .from("clientes")
-    .select("id, nome, email")
-    .order("nome");
+  // A lista geral é cortada no limite de linhas da API, por isso quem tem o mesmo e-mail
+  // de um contato é buscado à parte. Aspas e barras quebrariam o filtro.
+  const emails = contatos
+    .map((contato) => contato.email)
+    .filter((email) => !/["\\]/.test(email));
+
+  const [{ data: mesmos }, { data: clientes }] = await Promise.all([
+    supabase.from("clientes").select("id, nome, email").in("email", emails),
+    supabase.from("clientes").select("id, nome, email").order("nome"),
+  ]);
 
   return (
     <section
@@ -71,7 +77,7 @@ export default async function ContatosRecebidos({
             <ContatoRecebidoAcoes
               id={contato.id}
               nome={contato.nome}
-              mesmoEmail={clientes?.find((cliente) => cliente.email === contato.email)}
+              mesmoEmail={mesmos?.find((cliente) => cliente.email === contato.email)}
               clientes={clientes ?? []}
             />
           </li>
