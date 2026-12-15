@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import MetricasVercel from "@/components/MetricasVercel";
 import { CLINICA, SEO, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
@@ -50,7 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={geistSans.variable} data-scroll-behavior="smooth">
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <MetricasVercel />
+      </body>
     </html>
   );
 }
